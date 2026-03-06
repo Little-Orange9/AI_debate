@@ -36,7 +36,19 @@ pip install -r requirements.txt
 OPENAI_API_KEY="sk-xxxx"
 GEMINI_API_KEY="AIzaSyxxxx..."
 # 根据需要填写你拥有的 Key
+
+# 支持多 Key 轮询 (可选)
+# 如果你想分摊额度，可以配置多个 Key（当前支持所有厂商）
+DEEPSEEK_API_KEY_1="sk-key1"
+DEEPSEEK_API_KEY_2="sk-key2"
 ```
+
+## 进阶功能：多 API Key 自动轮询
+
+当你在 `.env` 中为同一个厂商配置了带数字后缀的 Key（如 `DEEPSEEK_API_KEY_1`, `DEEPSEEK_API_KEY_2`）时，框架在发起请求时会自动在这些 Key 之间进行**轮询切换**。
+
+*   **分摊负载**：有效分摊不同 Key 的 Rate Limit 限制。
+*   **无需手动干预**：逻辑由 `src/llm_client.py` 自动处理，对业务逻辑透明。
 
 ## 开始交锋
 

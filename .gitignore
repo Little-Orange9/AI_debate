@@ -17,3 +17,4 @@ debate_history.txt
 .pyre_configuration
 .pyrightconfig.json
 *.log
+tmp_debug_env.py
